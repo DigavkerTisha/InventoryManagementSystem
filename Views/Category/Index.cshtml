@@ -1,0 +1,39 @@
+@model IEnumerable<InventoryManagementSystem.Models.Category>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Categories</h2>
+        <a href="/Category/Create" class="btn btn-warning btn-sm nav-hover">
+            <i class="bi bi-plus-circle me-1"></i> Add Category
+        </a>
+    </div>
+
+    <table class="table table-hover table-dark align-middle rounded shadow-sm">
+        <thead class="table-secondary text-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th class="text-center" style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr class="table-row-hover">
+                    <td>@category.Id</td>
+                    <td>@category.Name</td>
+                    <td class="text-center">
+                        <a href="/Category/Edit/@category.Id" class="btn btn-sm btn-outline-warning me-1 nav-hover">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="/Category/Delete/@category.Id" class="btn btn-sm btn-outline-danger nav-hover">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

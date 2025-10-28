@@ -1,0 +1,55 @@
+@model IEnumerable<InventoryManagementSystem.Models.Item>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-warning">Items</h2>
+        <a href="/Item/Create" class="btn btn-warning shadow-sm nav-hover">
+            <i class="bi bi-plus-lg me-1"></i> Add Item
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show shadow-sm" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="table-responsive shadow-sm rounded bg-dark-light p-3">
+        <table class="table table-hover table-borderless align-middle text-light mb-0">
+            <thead class="table-dark text-warning">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Description</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="align-middle">
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>@item.Category?.Name</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Description</td>
+                        <td class="text-center">
+                            <a href="/Item/Edit/@item.Id" class="btn btn-sm btn-warning me-1 shadow-sm nav-hover">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a href="/Item/Delete/@item.Id" class="btn btn-sm btn-danger shadow-sm nav-hover">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

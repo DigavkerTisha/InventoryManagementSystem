@@ -1,0 +1,12 @@
+@model InventoryManagementSystem.Models.Item
+
+<div class="container py-4 text-center">
+    <h2>Delete Item</h2>
+    <p class="mt-3">Are you sure you want to delete the item <strong>@Model.Name</strong>?</p>
+
+    <form asp-action="DeleteConfirmed" method="post" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger me-2">Delete</button>
+        <a href="/Item" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
